@@ -177,4 +177,4 @@ if __name__ == '__main__':
     print("🚀 Enhanced Text Summarizer Application Started!")
     print(f"📍 Visit http://localhost:{port} to use the summarizer")
     print("📊 Features: Enhanced scoring, Stop word filtering, Compression metrics")
-    app.run(debug=False, host='0.0.0.0', port=port)
+    local_summarizer.run(debug=False, host='0.0.0.0', port=port)
