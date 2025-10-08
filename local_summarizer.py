@@ -27,7 +27,7 @@ def download_nltk_data():
 # Download data on startup
 download_nltk_data()
 
-app = Flask(__name__)
+local_summarizer = Flask(__name__)
 
 class EnhancedSummarizer:
     def __init__(self):
@@ -122,11 +122,11 @@ def text_to_bullets(sentences, max_bullets=5):
     
     return bullets
 
-@app.route('/')
+@local_summarizer.route('/')
 def index():
     return render_template('index.html')
 
-@app.route('/summarize', methods=['POST'])
+@local_summarizer.route('/summarize', methods=['POST'])
 def summarize_text():
     try:
         data = request.get_json()
@@ -168,7 +168,7 @@ def summarize_text():
         print(f"Error: {str(e)}")
         return jsonify({'error': f'An error occurred: {str(e)}'})
 
-@app.route('/health')
+@local_summarizer.route('/health')
 def health_check():
     return jsonify({'status': 'healthy', 'method': 'enhanced_summarization'})
 
